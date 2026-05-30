@@ -9648,6 +9648,21 @@ def model : Joined<["--"], "model=">,
     Visibility<[MarcoOption, MC1Option]>,
     HelpText<"Model name">;
 
+def fmu : Flag<["-"], "fmu">,
+    Group<Action_Group>,
+    Visibility<[MarcoOption, MC1Option]>,
+    HelpText<"Emit an FMU">;
+
+def fmi_version : Joined<["--"], "fmi-version=">,
+    Group<Simulation_Group>,
+    Visibility<[MarcoOption, MC1Option]>,
+    HelpText<"FMI version">;
+
+def fmu_xml_path : Joined<["--"], "fmu-xml-path=">,
+    // Group<Frontend_Group>,
+    Visibility<[MC1Option]>,
+    HelpText<"Path to the FMU XML file">;    
+
 def solver : Joined<["--"], "solver=">,
     Group<Simulation_Group>,
     Visibility<[MarcoOption, MC1Option]>,

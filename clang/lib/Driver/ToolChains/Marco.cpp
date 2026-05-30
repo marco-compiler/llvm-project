@@ -45,6 +45,9 @@ void Marco::addMarcoOptions(const ArgList &Args, ArgStringList &CmdArgs) const {
                             options::OPT_omc_path,
                             options::OPT_omc_bypass,
                             options::OPT_model,
+                            options::OPT_fmu,
+                            options::OPT_fmi_version,
+                            // options::OPT_fmu_xml_path,
                             options::OPT_solver,
                             options::OPT_variable_filter,
                             options::OPT_bit_width});
@@ -144,6 +147,12 @@ void Marco::ConstructJob(Compilation &C, const JobAction &JA,
     CmdArgs.push_back(Output.getFilename());
   } else {
     assert(Output.isNothing() && "Invalid output.");
+  }
+
+  // Fmu options: default xml path
+  if (Args.hasArg(options::OPT_fmu)) {
+    CmdArgs.push_back("--fmu-xml-path=modelDescription.xml");
+    // CmdArgs.push_back("--fmu-xml-path=/home/lnd24/Modelica/ModelDescription.xml");
   }
 
   // Forward -Xmarco arguments to -mc1.
