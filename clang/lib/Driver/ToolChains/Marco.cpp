@@ -152,7 +152,6 @@ void Marco::ConstructJob(Compilation &C, const JobAction &JA,
   // Fmu options: default xml path
   if (Args.hasArg(options::OPT_fmu)) {
     CmdArgs.push_back("--fmu-xml-path=modelDescription.xml");
-    // CmdArgs.push_back("--fmu-xml-path=/home/lnd24/Modelica/ModelDescription.xml");
   }
 
   // Forward -Xmarco arguments to -mc1.
