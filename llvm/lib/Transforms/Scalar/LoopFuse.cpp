@@ -2000,7 +2000,6 @@ private:
     return FC0.L;
   }
 };
-} // namespace
 
 PreservedAnalyses LoopFusePass::run(Function &F, FunctionAnalysisManager &AM) {
   auto &LI = AM.getResult<LoopAnalysis>(F);
