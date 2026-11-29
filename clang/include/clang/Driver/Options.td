@@ -9610,7 +9610,12 @@ def emit_mlir : Flag<["-"], "emit-mlir">, Group<Action_Group>,
 def emit_mlir_modelica : Flag<["-"], "emit-mlir-modelica">,
   Group<Action_Group>,
   Visibility<[MarcoOption, MC1Option]>,
-  HelpText<"Emit the MLIR Modelica dialect obtained after lowering the AST">;
+  HelpText<"Emit the MLIR Modelica dialect obtained after flattening the model (requires the native frontend)">;
+
+def emit_mlir_bmodelica : Flag<["-"], "emit-mlir-bmodelica">,
+  Group<Action_Group>,
+  Visibility<[MarcoOption, MC1Option]>,
+  HelpText<"Emit the MLIR Base Modelica dialect obtained after lowering the model">;
 
 def emit_mlir_llvm : Flag<["-"], "emit-mlir-llvm">,
   Group<Action_Group>,
@@ -9642,6 +9647,11 @@ def omc_path : Joined<["--"], "omc-path=">,
 def omc_bypass : Flag<["--"], "omc-bypass">,
     Visibility<[MarcoOption, MC1Option]>,
     HelpText<"Bypass OMC and pass the source directly to MARCO">;
+
+def modelica_frontend : Joined<["--"], "modelica-frontend=">,
+    Visibility<[MarcoOption, MC1Option]>,
+    Values<"omc,native">,
+    HelpText<"Frontend used to flatten Modelica models: OpenModelica (omc, default) or MARCO's own (native)">;
 
 def model : Joined<["--"], "model=">,
     Group<Simulation_Group>,

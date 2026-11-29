@@ -383,6 +383,7 @@ phases::ID Driver::getFinalPhase(const DerivedArgList &DAL,
              (PhaseArg = DAL.getLastArg(options::OPT_emit_base_modelica)) ||
              (PhaseArg = DAL.getLastArg(options::OPT_emit_mlir)) ||
              (PhaseArg = DAL.getLastArg(options::OPT_emit_mlir_modelica)) ||
+             (PhaseArg = DAL.getLastArg(options::OPT_emit_mlir_bmodelica)) ||
              (PhaseArg = DAL.getLastArg(options::OPT_emit_mlir_llvm))) {
     FinalPhase = phases::Compile;
 
@@ -4223,6 +4224,9 @@ void Driver::handleArguments(Compilation &C, DerivedArgList &Args,
       if (Args.hasArg(options::OPT_emit_mlir_modelica))
         Diag(clang::diag::err_drv_emit_mlir_modelica_link);
 
+      if (Args.hasArg(options::OPT_emit_mlir_bmodelica))
+        Diag(clang::diag::err_drv_emit_mlir_bmodelica_link);
+
       if (Args.hasArg(options::OPT_emit_mlir_llvm))
         Diag(clang::diag::err_drv_emit_mlir_llvm_link);
 
@@ -4371,6 +4375,13 @@ Driver::ScanInputsForCXX20ModulesUsage(const InputList &Inputs) const {
   return false;
 }
 
+/// Get whether the files of the given type are compiled together by a single
+/// MARCO job. Differently from C, Modelica files are not compiled individually
+/// and then linked, and they can be mixed with Base Modelica ones.
+static bool isCompiledTogetherByMarco(types::ID Type) {
+  return Type == types::TY_Modelica || Type == types::TY_BaseModelica;
+}
+
 void Driver::BuildMarcoActions(Compilation &C, DerivedArgList &Args,
                                const InputList &Inputs, ActionList &Actions,
                                ActionList &LinkerInputs) const {
@@ -4380,15 +4391,11 @@ void Driver::BuildMarcoActions(Compilation &C, DerivedArgList &Args,
     types::ID InputType = I.first;
     const Arg *InputArg = I.second;
 
-    if (InputType != types::TY_Modelica)
+    if (!isCompiledTogetherByMarco(InputType))
       continue;
 
-    // Build the pipeline for this file.
-    Action *Current = C.MakeAction<InputAction>(*InputArg, InputType);
-
-    if (InputType == types::TY_Modelica) {
-      ModelicaMergerInputs.push_back(Current);
-    }
+    ModelicaMergerInputs.push_back(
+        C.MakeAction<InputAction>(*InputArg, InputType));
   }
 
   if (!ModelicaMergerInputs.empty()) {
@@ -4404,6 +4411,8 @@ void Driver::BuildMarcoActions(Compilation &C, DerivedArgList &Args,
       compilationType = types::TY_MLIR;
     } else if (Args.hasArg(options::OPT_emit_mlir_modelica)) {
       compilationType = types::TY_MLIR_Modelica;
+    } else if (Args.hasArg(options::OPT_emit_mlir_bmodelica)) {
+      compilationType = types::TY_MLIR_BaseModelica;
     } else if (Args.hasArg(options::OPT_emit_mlir_llvm)) {
       compilationType = types::TY_MLIR_LLVM;
     } else {
@@ -4509,11 +4518,15 @@ void Driver::BuildDefaultActions(Compilation &C, DerivedArgList &Args,
   ActionList LinkerInputs;
   ActionList MergerInputs;
 
+  // The model must precede the other linker inputs, as it may need the
+  // symbols of the static libraries among them.
+  BuildMarcoActions(C, Args, Inputs, Actions, LinkerInputs);
+
   for (auto &I : Inputs) {
     types::ID InputType = I.first;
     const Arg *InputArg = I.second;
 
-    if (InputType == types::TY_Modelica)
+    if (isCompiledTogetherByMarco(InputType))
       continue;
 
     auto PL = types::getCompilationPhases(*this, Args, InputType);
@@ -4616,8 +4629,6 @@ void Driver::BuildDefaultActions(Compilation &C, DerivedArgList &Args,
       Current->propagateHostOffloadInfo(C.getActiveOffloadKinds(),
                                         /*BoundArch=*/nullptr);
   }
-
-  BuildMarcoActions(C, Args, Inputs, Actions, LinkerInputs);
 
   // Add a link action if necessary.
 
@@ -5281,6 +5292,9 @@ Action *Driver::ConstructPhaseAction(
       return C.MakeAction<CompileJobAction>(Input, types::TY_MLIR);
     if (Args.hasArg(options::OPT_emit_mlir_modelica))
       return C.MakeAction<CompileJobAction>(Input, types::TY_MLIR_Modelica);
+    if (Args.hasArg(options::OPT_emit_mlir_bmodelica))
+      return C.MakeAction<CompileJobAction>(Input,
+                                            types::TY_MLIR_BaseModelica);
     if (Args.hasArg(options::OPT_emit_mlir_llvm))
       return C.MakeAction<CompileJobAction>(Input, types::TY_MLIR_LLVM);
     if (Args.hasArg(options::OPT_extract_api))

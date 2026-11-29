@@ -356,6 +356,8 @@ def err_drv_emit_mlir_link : Error<
    "-emit-mlir cannot be used when linking">;
 def err_drv_emit_mlir_modelica_link : Error<
    "-emit-mlir-modelica cannot be used when linking">;
+def err_drv_emit_mlir_bmodelica_link : Error<
+   "-emit-mlir-bmodelica cannot be used when linking">;
 def err_drv_emit_mlir_llvm_link : Error<
    "-emit-mlir-llvm cannot be used when linking">;
 def err_drv_emit_llvm_link : Error<

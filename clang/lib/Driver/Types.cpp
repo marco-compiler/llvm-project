@@ -201,6 +201,7 @@ bool types::isAcceptedByMarco(ID Id) {
   case TY_BaseModelica:
   case TY_MLIR:
   case TY_MLIR_Modelica:
+  case TY_MLIR_BaseModelica:
   case TY_MLIR_LLVM:
     // Ignore LLVM-IR and Bytecode, even if capable.
     // Leave them to clang.
