@@ -126,4 +126,5 @@ TYPE("modelica",                 Modelica,      INVALID,        "mo",        pha
 TYPE("base-modelica",            BaseModelica,  INVALID,        "bmo",       phases::Compile, phases::Backend, phases::Assemble, phases::Link)
 TYPE("mlir",                     MLIR,          INVALID,        "mlir",      phases::Compile, phases::Backend, phases::Assemble, phases::Link)
 TYPE("mlir-modelica",            MLIR_Modelica, INVALID,        "mo.mlir",   phases::Compile, phases::Backend, phases::Assemble, phases::Link)
+TYPE("mlir-bmodelica",           MLIR_BaseModelica, INVALID,    "bmo.mlir",  phases::Compile, phases::Backend, phases::Assemble, phases::Link)
 TYPE("mlir-llvm",                MLIR_LLVM,     INVALID,        "llvm.mlir", phases::Compile, phases::Backend, phases::Assemble, phases::Link)

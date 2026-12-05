@@ -41,9 +41,6 @@ void Marco::addMarcoOptions(const ArgList &Args, ArgStringList &CmdArgs) const {
                             options::OPT_triple_EQ,
                             options::OPT_mfpmath,
                             options::OPT_fpadding_on_unsigned_fixed_point,
-                            options::OPT_Xomc,
-                            options::OPT_omc_path,
-                            options::OPT_omc_bypass,
                             options::OPT_model,
                             options::OPT_solver,
                             options::OPT_variable_filter,
@@ -72,6 +69,8 @@ void Marco::ConstructJob(Compilation &C, const JobAction &JA,
       CmdArgs.push_back("-emit-mlir");
     } else if (JA.getType() == types::TY_MLIR_Modelica) {
       CmdArgs.push_back("-emit-mlir-modelica");
+    } else if (JA.getType() == types::TY_MLIR_BaseModelica) {
+      CmdArgs.push_back("-emit-mlir-bmodelica");
     } else if (JA.getType() == types::TY_MLIR_LLVM) {
       CmdArgs.push_back("-emit-mlir-llvm");
     } else if (JA.getType() == types::TY_LLVM_IR ||

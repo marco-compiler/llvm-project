@@ -7389,6 +7389,7 @@ defm analyzed_objects_for_unparse : OptOutFC1FFlag<"analyzed-objects-for-unparse
 
 def emit_fir : Flag<["-"], "emit-fir">, Group<Action_Group>,
   HelpText<"Build the parse tree, then lower it to FIR">;
+def emit_mlir : Flag<["-"], "emit-mlir">, Alias<emit_fir>;
 
 def emit_hlfir : Flag<["-"], "emit-hlfir">, Group<Action_Group>,
   HelpText<"Build the parse tree, then lower it to HLFIR">;
@@ -9598,19 +9599,15 @@ def emit_ast : Flag<["-"], "emit-ast">,
   Visibility<[ClangOption, CLOption, DXCOption, MC1Option, MarcoOption]>,
   HelpText<"Emit AST files for source inputs">;
 
-def emit_base_modelica : Flag<["-"], "emit-base-modelica">,
-  Visibility<[MarcoOption, MC1Option]>,
-  Group<Action_Group>,
-  HelpText<"Emit Base Modelica">;
-
-def emit_mlir : Flag<["-"], "emit-mlir">, Group<Action_Group>,
-  Visibility<[FC1Option, MarcoOption, MC1Option]>,
-  HelpText<"Emit the MLIR code obtained up to a certain point within the compilation pipeline">;
-
 def emit_mlir_modelica : Flag<["-"], "emit-mlir-modelica">,
   Group<Action_Group>,
   Visibility<[MarcoOption, MC1Option]>,
-  HelpText<"Emit the MLIR Modelica dialect obtained after lowering the AST">;
+  HelpText<"Emit the MLIR Modelica dialect obtained after importing the classes, before instantiating the model">;
+
+def emit_mlir_bmodelica : Flag<["-"], "emit-mlir-bmodelica">,
+  Group<Action_Group>,
+  Visibility<[MarcoOption, MC1Option]>,
+  HelpText<"Emit the MLIR Base Modelica dialect obtained after lowering the model">;
 
 def emit_mlir_llvm : Flag<["-"], "emit-mlir-llvm">,
   Group<Action_Group>,
@@ -9621,27 +9618,6 @@ def emit_llvm : Flag<["-"], "emit-llvm">,
   Visibility<[ClangOption, CC1Option, FC1Option, FlangOption, MC1Option, MarcoOption]>,
   Group<Action_Group>,
   HelpText<"Use the LLVM representation for assembler and object files">;
-
-def Xomc : Separate<["-"], "Xomc">,
-  HelpText<"Pass <arg> to omc (the OpenModelica compiler frontend)">,
-  MetaVarName<"<arg>">,
-  Flags<[NoXarchOption]>,
-  Visibility<[MarcoOption, MC1Option]>;
-
-def : Joined<["-"], "Xomc=">,
-  Flags<[NoXarchOption]>,
-  Visibility<[MarcoOption, MC1Option]>,
-  Alias<Xomc>,
-  HelpText<"Alias for -Xomc">,
-  MetaVarName<"<arg>">;
-
-def omc_path : Joined<["--"], "omc-path=">,
-    Visibility<[MarcoOption, MC1Option]>,
-    HelpText<"Set a custom path for the OpenModelica compiler">;
-
-def omc_bypass : Flag<["--"], "omc-bypass">,
-    Visibility<[MarcoOption, MC1Option]>,
-    HelpText<"Bypass OMC and pass the source directly to MARCO">;
 
 def model : Joined<["--"], "model=">,
     Group<Simulation_Group>,
