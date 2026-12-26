@@ -102,6 +102,8 @@ void Marco::ConstructJob(Compilation &C, const JobAction &JA,
   if (D.getDiags().getDiagnosticOptions().ShowColors)
     CmdArgs.push_back("-fcolor-diagnostics");
 
+  // Forward -mmlir options to -mc1, where the MLIR pipeline is run. The -mllvm
+  // options are instead forwarded by clang to the backend.
   for (const Arg *A : Args.filtered(options::OPT_mmlir)) {
     A->claim();
     A->render(Args, CmdArgs);
