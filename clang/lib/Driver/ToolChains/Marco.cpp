@@ -102,13 +102,6 @@ void Marco::ConstructJob(Compilation &C, const JobAction &JA,
   if (D.getDiags().getDiagnosticOptions().ShowColors)
     CmdArgs.push_back("-fcolor-diagnostics");
 
-  // Forward -mllvm options to the LLVM option parser. In practice, this means
-  // forwarding to `-mc1` as that's where the LLVM parser is run.
-  for (const Arg *A : Args.filtered(options::OPT_mllvm)) {
-    A->claim();
-    A->render(Args, CmdArgs);
-  }
-
   for (const Arg *A : Args.filtered(options::OPT_mmlir)) {
     A->claim();
     A->render(Args, CmdArgs);
