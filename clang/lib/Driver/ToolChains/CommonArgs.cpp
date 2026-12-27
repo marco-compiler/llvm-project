@@ -1487,7 +1487,12 @@ void tools::addMarcoLinkerArgs(const ToolChain &TC,
     CmdArgs.push_back("-lMARCORuntimeSolverEulerForward");
   } else if (solver == "ida") {
     CmdArgs.push_back("-lMARCORuntimeDriverIDA");
-    CmdArgs.push_back("-lMARCORuntimeSolverIDA");
+
+    if (staticBuild) {
+      CmdArgs.push_back("-lMARCORuntimeSolverIDA_static");
+    } else {
+      CmdArgs.push_back("-lMARCORuntimeSolverIDA");
+    }
   } else if (solver == "rk4" || solver.starts_with("rk-")) {
     CmdArgs.push_back("-lMARCORuntimeDriverRungeKutta");
     CmdArgs.push_back("-lMARCORuntimeSolverRungeKutta");
@@ -1498,7 +1503,11 @@ void tools::addMarcoLinkerArgs(const ToolChain &TC,
   }
 
   // Add the Modelica support library.
-  CmdArgs.push_back("-lMARCORuntimeSupport");
+  if (staticBuild) {
+    CmdArgs.push_back("-lMARCORuntimeSupport_static");
+  } else {
+    CmdArgs.push_back("-lMARCORuntimeSupport");
+  }
 
   // Add the printer library.
   CmdArgs.push_back("-lMARCORuntimePrinterCSV");
@@ -1515,7 +1524,12 @@ void tools::addMarcoLinkerArgs(const ToolChain &TC,
   // Add the utility libraries.
   CmdArgs.push_back("-lMARCORuntimeCLI");
   CmdArgs.push_back("-lMARCORuntimeModeling");
-  CmdArgs.push_back("-lMARCORuntimeMultithreading");
+
+  if (staticBuild) {
+    CmdArgs.push_back("-lMARCORuntimeMultithreading_static");
+  } else {
+    CmdArgs.push_back("-lMARCORuntimeMultithreading");
+  }
 
   if (staticBuild) {
     CmdArgs.push_back("-lMARCORuntimeFailureHandler_static");
