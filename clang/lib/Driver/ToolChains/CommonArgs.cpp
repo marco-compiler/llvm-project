@@ -1518,6 +1518,12 @@ void tools::addMarcoLinkerArgs(const ToolChain &TC,
   CmdArgs.push_back("-lMARCORuntimeMultithreading");
 
   if (staticBuild) {
+    CmdArgs.push_back("-lMARCORuntimeFailureHandler_static");
+  } else {
+    CmdArgs.push_back("-lMARCORuntimeFailureHandler");
+  }
+
+  if (staticBuild) {
     CmdArgs.push_back("-lMARCORuntimeProfiling_static");
   } else {
     CmdArgs.push_back("-lMARCORuntimeProfiling");
