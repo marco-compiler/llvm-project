@@ -9627,6 +9627,11 @@ def model : Joined<["--"], "model=">,
     Visibility<[MarcoOption, MC1Option]>,
     HelpText<"Model name">;
 
+def modelica_path : Joined<["--"], "modelica-path=">,
+    Visibility<[MarcoOption, MC1Option]>,
+    MetaVarName<"<dir>">,
+    HelpText<"Add directory to the ordered list of the ones containing the Modelica libraries">;
+
 def solver : Joined<["--"], "solver=">,
     Group<Simulation_Group>,
     Visibility<[MarcoOption, MC1Option]>,

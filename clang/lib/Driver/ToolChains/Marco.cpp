@@ -42,6 +42,7 @@ void Marco::addMarcoOptions(const ArgList &Args, ArgStringList &CmdArgs) const {
                             options::OPT_mfpmath,
                             options::OPT_fpadding_on_unsigned_fixed_point,
                             options::OPT_model,
+                            options::OPT_modelica_path,
                             options::OPT_solver,
                             options::OPT_variable_filter,
                             options::OPT_bit_width});
